@@ -23,4 +23,4 @@ python3 package.py
 
 打包脚本在上级目录生成安装程序与免安装 ZIP。Windows 上也可用 py -3 package.py。默认测试离线运行。手动追加 -- --live 会连接已配置的云项目，创建两个匿名用户和临时自习室，结束时尝试解散自习室。
 
-监督面板由 App/Supervision.cs 绘制，使用 Mac 端导出的 Data/Supervision 背景图。界面主题位于 App/StudyTheme.xaml，日期、时间、选项和按钮组件位于 App/Widgets.cs。Core 为计时、课程解析和联机逻辑。Data 包含校徽、人像、默认作息及联机客户端公开配置。发布前请在 Windows 上实测安装、托盘、日历、缩放和深浅色切换。本构建未签名。
+监督面板由 App/Supervision.cs 绘制，使用 Mac 端导出的 Data/Supervision 背景图。界面主题位于 App/StudyTheme.xaml，日期、时间、选项和按钮组件位于 App/Widgets.cs。Core 为计时、课程解析和联机逻辑。Data 包含校徽、人像、默认作息及联机客户端公开配置。v2.3.0 已由项目维护者在 Windows 真机上实测。本构建未签名。

@@ -12,7 +12,7 @@
 
 [版本说明与所有文件](https://github.com/ScenicCloud/Study58/releases/latest) · [SHA-256 校验值](https://github.com/ScenicCloud/Study58/releases/download/v2.3.0/SHA256SUMS.txt)
 
-升级前先通过菜单栏或系统托盘退出旧版。Mac 版采用本地临时签名，未经 Apple 公证。Windows 版未签名，尚未在 Windows 真机上验证。系统可能提示无法验证开发者，请核对下载来源和校验值。
+升级前先通过菜单栏或系统托盘退出旧版。Mac 版采用本地临时签名，未经 Apple 公证。Windows v2.3.0 已由项目维护者在 Windows 真机上实测，安装包未签名。系统可能提示无法验证开发者，请核对下载来源和校验值。
 
 ## 开始学习
 
