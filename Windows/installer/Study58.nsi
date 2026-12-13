@@ -9,16 +9,16 @@ RequestExecutionLevel user
 Name "${APP}"
 OutFile "${OUT}"
 InstallDir "$LOCALAPPDATA\Programs\Study58"
-BrandingText "58做题家   /   2.3.0"
+BrandingText "58做题家   /   ${VERSION}"
 SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 ManifestDPIAware true
 Icon "../Data/Study58.ico"
 UninstallIcon "../Data/Study58.ico"
-VIProductVersion "2.3.0.0"
+VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${APP}"
 VIAddVersionKey /LANG=2052 "FileDescription" "${APP} 安装程序"
-VIAddVersionKey /LANG=2052 "FileVersion" "2.3.0"
+VIAddVersionKey /LANG=2052 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "Study58"
 !define MUI_ICON "../Data/Study58.ico"
 !define MUI_UNICON "../Data/Study58.ico"
@@ -49,6 +49,19 @@ Function .onInit
    Abort
  ${EndIf}
  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Study58"
+ ${GetParameters} $R0
+ ${If} $R0 == "/STUDY58UPDATE"
+   StrCpy $R1 100
+   waitForExit:
+     System::Call 'kernel32::OpenMutexW(i 0x100000, i 0, w "Local\Study58Desktop") p.r0'
+     ${If} $0 P<> 0
+       System::Call 'kernel32::CloseHandle(p r0)'
+       Sleep 150
+       IntOp $R1 $R1 - 1
+       IntCmp $R1 0 doneWaiting doneWaiting waitForExit
+     ${EndIf}
+   doneWaiting:
+ ${EndIf}
  !insertmacro CheckRunning
 FunctionEnd
 Function un.onInit
@@ -63,7 +76,7 @@ Section "安装"
  CreateShortcut "$DESKTOP\58做题家.lnk" "$INSTDIR\Study58.exe"
  CreateShortcut "$SMPROGRAMS\58做题家.lnk" "$INSTDIR\Study58.exe"
  WriteRegStr HKCU "${REG}" "DisplayName" "${APP}"
- WriteRegStr HKCU "${REG}" "DisplayVersion" "2.3.0"
+ WriteRegStr HKCU "${REG}" "DisplayVersion" "${VERSION}"
  WriteRegStr HKCU "${REG}" "DisplayIcon" "$INSTDIR\Study58.exe"
  WriteRegStr HKCU "${REG}" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "${REG}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

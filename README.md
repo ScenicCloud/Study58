@@ -2,17 +2,25 @@
 
 按青岛五十八中的作息安排自习。课表决定何时专注、何时休息，大学课程优先。也可以约同学加入同一间线上自习室，在 Mac 和 Windows 上互相查看学习状态。
 
-## 下载 2.3
+## 下载 2.4.0
 
 | 设备 | 下载 | 安装方法 |
 | --- | --- | --- |
-| Mac · Apple Silicon · macOS 14 及以上 | [macOS 压缩包](https://github.com/ScenicCloud/Study58/releases/download/v2.3.0/Study58-2.3.0-macOS-arm64.zip) | 解压，将「58做题家」拖入「应用程序」 |
-| Windows 11 · x64 | [Windows 安装程序](https://github.com/ScenicCloud/Study58/releases/download/v2.3.0/Study58-2.3.0-Windows-x64-Setup.exe) | 运行安装向导，已包含 .NET 运行库 |
-| Windows 11 · x64 | [Windows 免安装版](https://github.com/ScenicCloud/Study58/releases/download/v2.3.0/Study58-2.3.0-Windows-x64-Portable.zip) | 完整解压后运行 Study58 文件夹内的 Study58.exe |
+| Mac · Apple Silicon · macOS 14 及以上 | [macOS 压缩包](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-macOS-arm64.zip) | 解压，将「58做题家」拖入「应用程序」 |
+| Windows 11 · x64 | [Windows 安装程序](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Setup.exe) | 运行安装向导，已包含 .NET 运行库 |
+| Windows 11 · x64 | [Windows 免安装版](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Portable.zip) | 完整解压后运行 Study58 文件夹内的 Study58.exe |
 
-[版本说明与所有文件](https://github.com/ScenicCloud/Study58/releases/latest) · [SHA-256 校验值](https://github.com/ScenicCloud/Study58/releases/download/v2.3.0/SHA256SUMS.txt)
+[版本说明与所有文件](https://github.com/ScenicCloud/Study58/releases/latest) · [SHA-256 校验值](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/SHA256SUMS.txt)
 
 升级前先通过菜单栏或系统托盘退出旧版。Mac 版采用本地临时签名，未经 Apple 公证。Windows v2.3.0 已由项目维护者在 Windows 真机上实测，安装包未签名。系统可能提示无法验证开发者，请核对下载来源和校验值。
+
+## 软件更新
+
+**v2.3.0 及更早版本需手动安装一次新版。** 从 v2.4.0 起，启动时和每 24 小时自动检查 GitHub 正式发布版。在「偏好设置 → 软件更新」里可以手动检查、关闭自动检查、查看版本说明或确认更新。未确认时不会下载、安装或重启。
+
+下载后会核对文件大小、SHA-256 和版本。Mac 和 Windows 免安装版可替换后重启，Windows 安装版按向导完成升级。v2.4.0 的 Windows 更新逻辑已进行跨平台测试，尚未单独验证 Windows 真机升级流程。
+
+[维护者发布指南](docs/releases.md)
 
 ## 开始学习
 

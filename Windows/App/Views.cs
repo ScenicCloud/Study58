@@ -55,7 +55,9 @@ partial class MainWindow
         var brand = Row(new Image { Source = Bitmap("Study58.png"), Width = 42, Height = 42, Margin = new(3) }, Txt("58做题家", 18, true));
         brand.Margin = new(11, 22, 2, 25); DockPanel.SetDock(brand, Dock.Top); rail.Children.Add(brand);
         status = Txt("", 13, true, green);
-        var foot = Stack(status, Txt("关闭窗口后驻留托盘", 12, false, muted)); foot.Margin = new(14, 12, 6, 16); DockPanel.SetDock(foot, Dock.Bottom); rail.Children.Add(foot);
+        updateBadge = Btn("新版 " + available?.Version, () => Open(5), true);
+        updateBadge.Visibility = available == null ? Visibility.Collapsed : Visibility.Visible;
+        var foot = Stack(updateBadge, status, Txt("关闭窗口后驻留托盘", 12, false, muted)); foot.Margin = new(14, 12, 6, 16); DockPanel.SetDock(foot, Dock.Bottom); rail.Children.Add(foot);
         rail.Children.Add(side = Stack()); side.Margin = new(10, 0, 10, 0); root.Children.Add(rail);
         var main = new DockPanel { Margin = new(20, 14, 20, 16) };
         heading = Txt("", 25, true); notice = Txt("", 14, true, green); notice.Visibility = Visibility.Collapsed;

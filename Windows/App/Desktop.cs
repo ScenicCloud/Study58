@@ -28,6 +28,11 @@ static class Program
     [STAThread]
     static void Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--finish-portable" && int.TryParse(args[1], out int parent))
+        {
+            try { MainWindow.FinishPortable(parent); } catch (Exception e) { MessageBox.Show(e.Message, "58做题家更新"); }
+            return;
+        }
         using var single = new Mutex(true, @"Local\Study58Desktop", out var first);
         using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Study58Show");
         if (!first) { signal.Set(); return; }
@@ -85,6 +90,7 @@ partial class MainWindow : Window
         clock = new(s); clock.Tick(DateTimeOffset.Now);
         if (raw == null) FindDefaults();
         SourceInitialized += (_, _) => ApplyTitleBar(this);
+        _ = Task.Run(CleanDownloads);
         ConfigureRoom();
         Layout();
         tray.Icon = new System.Drawing.Icon(Asset("Study58.ico")); tray.Text = Title;
@@ -97,7 +103,7 @@ partial class MainWindow : Window
         SystemEvents.UserPreferenceChanged += (_, e) => Dispatcher.InvokeAsync(() => { if (!closing && dark != IsDark()) Layout(); });
         Activated += (_, _) => { if ((DateTime.UtcNow - lastCalendar).TotalSeconds > 30) _ = SyncCalendar(); };
         Application.Current.SessionEnding += (_, _) => { Save(); closing = true; tray.Dispose(); };
-        timer.Tick += (_, _) => Tick(); timer.Start(); Tick();
+        timer.Tick += (_, _) => Tick(); timer.Start(); Dispatcher.InvokeAsync(() => Tick());
     }
     void SessionChanged(object sender, SessionSwitchEventArgs e)
     {
@@ -147,6 +153,7 @@ partial class MainWindow : Window
             var final = clock.Line.LastOrDefault(x => x.Focus);
             if (final != null && clock.Sec >= final.End && clock.Sec - final.End < 60 && clock.Today.Notices.Add("report")) Notify("今日学习报告", "专注 " + Clock.Duration(clock.Today.Seconds) + " · 完成 " + clock.Today.Percent + "%", true);
             CheckFront();
+            if (s.AutomaticUpdates && DateTime.UtcNow >= nextCheck) _ = CheckRelease();
             if ((DateTime.UtcNow - lastCalendar).TotalMinutes >= 5) _ = SyncCalendar();
         }
         string label = (clock.Away || clock.Intercepting ? "已暂停" : clock.Current.Name) + "  " + Clock.Timer(clock.Left);
@@ -163,7 +170,7 @@ partial class MainWindow : Window
     }
     async void Quit()
     {
-        if (closing) return; closing = true; timer.Stop(); Save(); Dismiss(); mini?.Close(); tray.Visible = false; tray.Dispose();
+        if (closing) return; closing = true; downloading?.Cancel(); timer.Stop(); Save(); Dismiss(); mini?.Close(); tray.Visible = false; tray.Dispose();
         if (s.Joined && !s.Paused && room != null) try { await Task.WhenAny(room.Call("presence"), Task.Delay(1200)); } catch { }
         room?.Dispose(); store.Dispose(); Application.Current.Shutdown();
     }

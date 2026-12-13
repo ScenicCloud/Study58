@@ -257,6 +257,7 @@ struct SettingsView: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
+            UpdatesCard(updates: model.updates)
             VStack(alignment: .leading, spacing: 16) {
                 Text("运行与提醒").font(.title3.bold())
                 Toggle(

@@ -198,6 +198,7 @@ import UserNotifications
             model.calendarSync.check(model)
         }
         guardrail.check()
+        if !model.suspended { model.updates.poll() }
         model.classroom.pulse(model, visible: model.page == .room && mainWindow.isVisible && !mainWindow.isMiniaturized && !NSApp.isHidden)
         let title = " " + model.statusTitle
         if item.button?.title != title {

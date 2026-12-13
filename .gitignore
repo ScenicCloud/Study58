@@ -15,3 +15,4 @@
 .swiftpm/
 .build/
 DerivedData/
+/dist/

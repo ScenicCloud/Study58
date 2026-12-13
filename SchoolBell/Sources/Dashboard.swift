@@ -151,6 +151,7 @@ struct RootView: View {
                 }
                 Spacer()
                 Divider()
+                UpdateBadge(updates: model.updates) { model.showMain(.settings) }
                 Label(model.trackingPaused ? "计时已暂停" : "监督运行中", systemImage: "circle.fill")
                     .font(.callout).foregroundStyle(model.trackingPaused ? Color.orange : Color.leaf).padding(.top, 10)
                 Text("关闭窗口后驻留菜单栏").font(.caption).foregroundStyle(.secondary)

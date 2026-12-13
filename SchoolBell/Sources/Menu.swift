@@ -28,6 +28,7 @@ struct MenuPanel: View {
                 )
                 .tint(model.focus ? Color.ink : Color.leaf)
             }
+            UpdateBadge(updates: model.updates) { model.showMain(.settings) }
             RoomSummary(model:model, link:model.classroom, compact:true)
             if let task = model.data.task { Text(task.task.title).lineLimit(2) }
             if let next = model.next {

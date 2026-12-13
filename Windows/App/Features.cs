@@ -123,6 +123,7 @@ partial class MainWindow
     }
     void Settings()
     {
+        UpdatesCard();
         string link = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "58做题家.lnk");
         var modes = Tabs(["跟随系统", "浅色", "深色"], (int)s.Theme, i =>
         {
@@ -142,7 +143,7 @@ partial class MainWindow
          }),
          Toggle("上课铃和下课铃", s.Bell, b => s.Bell = b), Toggle("显示桌面通知", s.Alerts, b => s.Alerts = b),
          Row(Btn("测试提醒", () => Notify("58做题家", "准备好下一节课了吗？")), Btn("系统通知设置", () => Process.Start(new ProcessStartInfo("ms-settings:notifications") { UseShellExecute = true }))))));
-        Add(Box(Stack(Txt("58做题家  ·  2.3.0  /  Windows x64", 16, true), Txt("关闭窗口后继续在通知区域运行。选择退出即停止计时和应用限制。", 13, false, muted),
+        Add(Box(Stack(Txt("58做题家", 16, true), Txt("关闭窗口后继续在通知区域运行。选择退出即停止计时和应用限制。", 13, false, muted),
           Row(Btn("线上自习室", () => Open(1)), Btn("重置联机身份", ResetIdentity), Btn("退出软件", Quit, true)))));
     }
 }

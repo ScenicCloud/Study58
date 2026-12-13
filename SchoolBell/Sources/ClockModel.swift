@@ -39,6 +39,7 @@ struct EditRequest: Identifiable {
 }
 
 @MainActor final class ClockModel: ObservableObject {
+    let updates = SoftwareUpdates()
     let classroom:RoomController
     let calendarSync = CourseSync()
     @Published var data: BellData

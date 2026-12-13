@@ -60,6 +60,7 @@ lesson.FinishTask(resumed.Task!, false);
 Check(lesson.Today.Tasks.Single().Done == false && resumed.Task == null, "unfinished task");
 var legacy = JsonSerializer.Deserialize<State>("""{"coach":true,"port":8765,"pending":[{"id":"abc","title":"复习","session":"2026-12-14/a/1"}]}""", State.Json)!;
 Check(legacy.Theme == Appearance.System && legacy.Pending.Single().Title == "复习" && !JsonSerializer.Serialize(legacy, State.Json).Contains("coach"), "legacy settings and pending tasks");
+await UpdateTests.Run(args.Contains("--check-release"));
 if (!args.Contains("--live")) return;
 var cfg = JsonSerializer.Deserialize<Config>(File.ReadAllText(Fixture("Data/RoomConfig.json")))!;
 using var a = new RoomClient(cfg, null, _ => { }); using var b = new RoomClient(cfg, null, _ => { });

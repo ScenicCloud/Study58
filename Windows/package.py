@@ -2,7 +2,9 @@ from pathlib import Path
 import zipfile, subprocess, tempfile, hashlib, os
 base=Path(__file__).resolve().parent
 dist=base.parent
-name="58做题家-2.3.0-Windows-x64"
+from xml.etree import ElementTree
+version = ElementTree.parse(base/"App/Study58.csproj").findtext(".//Version")
+name=f"Study58-{version}-Windows-x64"
 with tempfile.TemporaryDirectory() as tmp:
     work=Path(tmp).resolve()
     pub=work/"win-x64"
@@ -17,8 +19,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 path=str(rel).replace("/","\\")
                 print(f'{action} "$INSTDIR\\{path}"',file=stream)
     exe=dist/(name+"-Setup.exe")
-    portable=dist/(name+"-免安装.zip")
-    cmd=["makensis","-V2","-INPUTCHARSET","UTF8","-DSRC="+str(pub),"-DOUT="+str(exe),"-DREMOVE_LIST="+str(remove),str(base/"installer/Study58.nsi")]
+    portable=dist/(name+"-Portable.zip")
+    cmd=["makensis","-V2","-INPUTCHARSET","UTF8","-DVERSION="+version,"-DSRC="+str(pub),"-DOUT="+str(exe),"-DREMOVE_LIST="+str(remove),str(base/"installer/Study58.nsi")]
     subprocess.run(cmd,check=True)
     with zipfile.ZipFile(portable,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for f in files:z.write(pub/f,"Study58/"+f.as_posix())

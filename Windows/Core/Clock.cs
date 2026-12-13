@@ -36,6 +36,7 @@ public record Permit(string Path, string Session, long End);
 public enum Appearance { System, Light, Dark }
 public class State
 {
+    public bool AutomaticUpdates { get; set; } = true;
     public Appearance Theme { get; set; }
     public bool UsesDark(bool systemDark) => Theme switch
     {
