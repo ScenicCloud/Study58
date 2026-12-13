@@ -4,53 +4,41 @@
 
 ## 下载 2.4.0
 
-### [Windows 11 x64 · 推荐下载 Setup.exe 安装版](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Setup.exe)
+**Windows 11 x64 · [下载安装程序（推荐）](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Setup.exe)**
 
-**第一次安装，点上面的链接就够了。** 下载的文件叫 `Study58-2.4.0-Windows-x64-Setup.exe`。不用解压，也不用另外下载 Portable.zip、Source code 或 .NET。
+运行 `Study58-2.4.0-Windows-x64-Setup.exe`，按向导完成安装。安装包已包含 .NET 运行库。
 
-[Mac 用户点这里下载](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-macOS-arm64.zip) · 适用于 Apple Silicon 芯片、macOS 14 及以上。解压后将「58做题家」拖入「应用程序」。
+**macOS 14 及以上 · [下载 Apple Silicon 版](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-macOS-arm64.zip)**
 
-### Windows 安装步骤
-
-1. 如果已经运行旧版，先在任务栏右下角右击校徽，选择「退出」。第一次安装可跳过这一步。
-2. 打开「下载」文件夹，双击刚下载的 **Setup.exe** 文件。如果直接出现安装向导，按提示安装即可。
-3. 安装完成后，从桌面或开始菜单打开「58做题家」。
-
-#### 如果出现「Windows 已保护你的电脑」
-
-**第一步**　点击左上方带下划线的 **「更多信息」**，查看应用名称和发行者。
-
-<img src="https://raw.githubusercontent.com/ScenicCloud/Study58/main/docs/smartscreen-more.png" width="500" alt="第一步，在提示文字下方点击更多信息">
-
-**第二步**　核对「应用」一栏是否为 `Study58-2.4.0-Windows-x64-Setup.exe`。本版没有代码签名，图中显示「发行者未知」。请确认文件来自 [ScenicCloud/Study58 的正式发布页](https://github.com/ScenicCloud/Study58/releases/tag/v2.4.0)，并核对[文件校验值](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/SHA256SUMS.txt)。
-
-**确认来源可信、校验一致并愿意继续时**，点击右下方的 **「仍要运行」** 进入安装向导。来源不明、校验不一致或有疑问时，选择「不运行」。如果没有「仍要运行」按钮，请保留系统防护设置，学校或单位电脑可联系管理员。
-
-<img src="https://raw.githubusercontent.com/ScenicCloud/Study58/main/docs/smartscreen-details.png" width="500" alt="第二步，核对应用名称，右下方有仍要运行和不运行两个选项">
+解压后将「58做题家」拖入「应用程序」文件夹。
 
 <details>
-<summary>怎样核对安装包的 SHA-256？</summary>
+<summary>Windows 免安装版（ZIP）</summary>
 
-在安装包所在文件夹的空白处右击，选择「在终端中打开」。在 PowerShell 中运行下面这行命令，它只计算文件校验值。
+[下载 Portable.zip](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Portable.zip)。完整解压后运行 `Study58/Study58.exe`。
+
+</details>
+
+<details>
+<summary>Windows SmartScreen 提示与文件校验（图示）</summary>
+
+Windows 安装包尚未签名。若出现「Windows 已保护你的电脑」，选择「更多信息」可查看文件名和发行者。
+
+| SmartScreen 提示 | 应用与发行者信息 |
+| --- | --- |
+| ![更多信息](https://raw.githubusercontent.com/ScenicCloud/Study58/main/docs/smartscreen-more.png) | ![应用名称和发行者](https://raw.githubusercontent.com/ScenicCloud/Study58/main/docs/smartscreen-details.png) |
+
+请确认安装包来自[项目发布页](https://github.com/ScenicCloud/Study58/releases/tag/v2.4.0)，并将以下 PowerShell 命令的输出与 [SHA256SUMS.txt](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/SHA256SUMS.txt) 中对应的校验值比对。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath ".\Study58-2.4.0-Windows-x64-Setup.exe" | Select-Object -ExpandProperty Hash
 ```
 
-把结果和上方校验文件中 **Setup.exe** 那一行的 64 位字符逐位对照，大小写可以忽略。文件名相同不能证明文件内容一致。
-
-[微软对 SmartScreen 的说明](https://learn.microsoft.com/zh-cn/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/)
+确认来源可信且校验一致后，可选择「仍要运行」继续安装。来源不明或校验不符时请选择「不运行」。
 
 </details>
 
-<details>
-<summary>其他选择 · 仅在明确需要免安装版时展开</summary>
-
-[Windows x64 免安装版 Portable.zip](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Portable.zip) 适合希望自己管理程序文件夹的用户。完整解压后，打开 Study58 文件夹，双击 Study58.exe。若误下了这个压缩包，可以直接改用页面上方的 Setup.exe，无需两种都装。
-
-</details>
-
-升级前先通过菜单栏或系统托盘退出旧版。Mac 版采用本地临时签名，未经 Apple 公证。Windows v2.3.0 已由项目维护者在 Windows 真机上实测，安装包未签名。系统可能提示无法验证开发者，请核对下载来源和校验值。
+升级前请从菜单栏或系统托盘退出旧版。Mac 版采用临时签名，未经 Apple 公证。Windows v2.3.0 已由项目维护者在真机上实测。
 
 ## 软件更新
 
