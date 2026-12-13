@@ -1,0 +1,17 @@
+.DS_Store
+._*
+*.app/
+*.zip
+*.exe
+*.sqlite*
+*.db
+*.log
+.env*
+*.p12
+*.pem
+**/obj/
+**/bin/
+.vs/
+.swiftpm/
+.build/
+DerivedData/

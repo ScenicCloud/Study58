@@ -1,0 +1,557 @@
+[
+  {
+    "days" : [
+      1,
+      2,
+      3,
+      5,
+      4
+    ],
+    "enabled" : true,
+    "end" : 21600,
+    "id" : "gap-0",
+    "kind" : "free",
+    "name" : "自由时间",
+    "start" : 0
+  },
+  {
+    "days" : [
+      3,
+      4,
+      2,
+      5,
+      1
+    ],
+    "enabled" : true,
+    "end" : 21660,
+    "id" : "school-600",
+    "kind" : "rest",
+    "name" : "起床",
+    "start" : 21600
+  },
+  {
+    "days" : [
+      2,
+      1,
+      3,
+      4,
+      5
+    ],
+    "enabled" : true,
+    "end" : 24600,
+    "id" : "gap-21660",
+    "kind" : "free",
+    "name" : "自由时间",
+    "start" : 21660
+  },
+  {
+    "days" : [
+      5,
+      2,
+      1,
+      3,
+      4
+    ],
+    "enabled" : true,
+    "end" : 25800,
+    "id" : "school-650",
+    "kind" : "study",
+    "name" : "早自习",
+    "start" : 24600
+  },
+  {
+    "days" : [
+      4,
+      2,
+      3,
+      5,
+      1
+    ],
+    "enabled" : true,
+    "end" : 28200,
+    "id" : "school-710",
+    "kind" : "study",
+    "name" : "早读",
+    "start" : 25800
+  },
+  {
+    "days" : [
+      5,
+      3,
+      2,
+      4,
+      1
+    ],
+    "enabled" : true,
+    "end" : 28800,
+    "id" : "gap-28200",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 28200
+  },
+  {
+    "days" : [
+      5,
+      3,
+      1,
+      2,
+      4
+    ],
+    "enabled" : true,
+    "end" : 31500,
+    "id" : "school-800",
+    "kind" : "study",
+    "name" : "第一节课",
+    "start" : 28800
+  },
+  {
+    "days" : [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "enabled" : true,
+    "end" : 32100,
+    "id" : "gap-31500",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 31500
+  },
+  {
+    "days" : [
+      4,
+      3,
+      1,
+      2,
+      5
+    ],
+    "enabled" : true,
+    "end" : 34800,
+    "id" : "school-855",
+    "kind" : "study",
+    "name" : "第二节课",
+    "start" : 32100
+  },
+  {
+    "days" : [
+      1,
+      4,
+      2,
+      5,
+      3
+    ],
+    "enabled" : true,
+    "end" : 36300,
+    "id" : "school-940",
+    "kind" : "rest",
+    "name" : "跑操",
+    "start" : 34800
+  },
+  {
+    "days" : [
+      3,
+      2,
+      1,
+      5,
+      4
+    ],
+    "enabled" : true,
+    "end" : 36600,
+    "id" : "gap-36300",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 36300
+  },
+  {
+    "days" : [
+      5,
+      3,
+      1,
+      2,
+      4
+    ],
+    "enabled" : true,
+    "end" : 39300,
+    "id" : "school-1010",
+    "kind" : "study",
+    "name" : "第三节课",
+    "start" : 36600
+  },
+  {
+    "days" : [
+      5,
+      2,
+      4,
+      1,
+      3
+    ],
+    "enabled" : true,
+    "end" : 39900,
+    "id" : "gap-39300",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 39300
+  },
+  {
+    "days" : [
+      3,
+      5,
+      4,
+      1,
+      2
+    ],
+    "enabled" : true,
+    "end" : 42600,
+    "id" : "school-1105",
+    "kind" : "study",
+    "name" : "第四节课",
+    "start" : 39900
+  },
+  {
+    "days" : [
+      1,
+      3,
+      4,
+      5,
+      2
+    ],
+    "enabled" : true,
+    "end" : 44700,
+    "id" : "school-1150",
+    "kind" : "rest",
+    "name" : "午饭",
+    "start" : 42600
+  },
+  {
+    "days" : [
+      3,
+      2,
+      4,
+      5,
+      1
+    ],
+    "enabled" : true,
+    "end" : 45000,
+    "id" : "gap-44700",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 44700
+  },
+  {
+    "days" : [
+      5,
+      3,
+      2,
+      1,
+      4
+    ],
+    "enabled" : true,
+    "end" : 48600,
+    "id" : "school-1230",
+    "kind" : "rest",
+    "name" : "午休",
+    "start" : 45000
+  },
+  {
+    "days" : [
+      5,
+      1,
+      4,
+      2,
+      3
+    ],
+    "enabled" : true,
+    "end" : 49800,
+    "id" : "gap-48600",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 48600
+  },
+  {
+    "days" : [
+      5,
+      1,
+      4,
+      2,
+      3
+    ],
+    "enabled" : true,
+    "end" : 52500,
+    "id" : "school-1350",
+    "kind" : "study",
+    "name" : "第五节课",
+    "start" : 49800
+  },
+  {
+    "days" : [
+      5,
+      4,
+      2,
+      3,
+      1
+    ],
+    "enabled" : true,
+    "end" : 53100,
+    "id" : "gap-52500",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 52500
+  },
+  {
+    "days" : [
+      2,
+      3,
+      5,
+      1,
+      4
+    ],
+    "enabled" : true,
+    "end" : 55800,
+    "id" : "school-1445",
+    "kind" : "study",
+    "name" : "第六节课",
+    "start" : 53100
+  },
+  {
+    "days" : [
+      3,
+      5,
+      4,
+      1,
+      2
+    ],
+    "enabled" : true,
+    "end" : 56400,
+    "id" : "gap-55800",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 55800
+  },
+  {
+    "days" : [
+      1,
+      5,
+      2,
+      3,
+      4
+    ],
+    "enabled" : true,
+    "end" : 59100,
+    "id" : "school-1540",
+    "kind" : "study",
+    "name" : "第七节课",
+    "start" : 56400
+  },
+  {
+    "days" : [
+      1,
+      3,
+      2,
+      5,
+      4
+    ],
+    "enabled" : true,
+    "end" : 60600,
+    "id" : "school-1625",
+    "kind" : "rest",
+    "name" : "大课间",
+    "start" : 59100
+  },
+  {
+    "days" : [
+      3,
+      4,
+      5,
+      1,
+      2
+    ],
+    "enabled" : true,
+    "end" : 60900,
+    "id" : "gap-60600",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 60600
+  },
+  {
+    "days" : [
+      4,
+      1,
+      2,
+      5,
+      3
+    ],
+    "enabled" : true,
+    "end" : 63600,
+    "id" : "school-1655",
+    "kind" : "study",
+    "name" : "第八节课",
+    "start" : 60900
+  },
+  {
+    "days" : [
+      1,
+      2,
+      4,
+      3,
+      5
+    ],
+    "enabled" : true,
+    "end" : 65400,
+    "id" : "school-1740",
+    "kind" : "rest",
+    "name" : "晚饭",
+    "start" : 63600
+  },
+  {
+    "days" : [
+      1,
+      3,
+      4,
+      2,
+      5
+    ],
+    "enabled" : true,
+    "end" : 66000,
+    "id" : "school-1810",
+    "kind" : "rest",
+    "name" : "班会",
+    "start" : 65400
+  },
+  {
+    "days" : [
+      2,
+      4,
+      3,
+      5,
+      1
+    ],
+    "enabled" : true,
+    "end" : 67200,
+    "id" : "school-1820",
+    "kind" : "rest",
+    "name" : "新闻",
+    "start" : 66000
+  },
+  {
+    "days" : [
+      1,
+      4,
+      5,
+      2,
+      3
+    ],
+    "enabled" : true,
+    "end" : 71100,
+    "id" : "school-1840",
+    "kind" : "study",
+    "name" : "晚自习一",
+    "start" : 67200
+  },
+  {
+    "days" : [
+      1,
+      3,
+      2,
+      5,
+      4
+    ],
+    "enabled" : true,
+    "end" : 72000,
+    "id" : "gap-71100",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 71100
+  },
+  {
+    "days" : [
+      1,
+      5,
+      2,
+      3,
+      4
+    ],
+    "enabled" : true,
+    "end" : 75000,
+    "id" : "school-2000",
+    "kind" : "study",
+    "name" : "晚自习二",
+    "start" : 72000
+  },
+  {
+    "days" : [
+      1,
+      2,
+      5,
+      3,
+      4
+    ],
+    "enabled" : true,
+    "end" : 75600,
+    "id" : "gap-75000",
+    "kind" : "free",
+    "name" : "课间休息",
+    "start" : 75000
+  },
+  {
+    "days" : [
+      3,
+      1,
+      2,
+      4,
+      5
+    ],
+    "enabled" : true,
+    "end" : 78900,
+    "id" : "school-2100",
+    "kind" : "study",
+    "name" : "晚自习三",
+    "start" : 75600
+  },
+  {
+    "days" : [
+      2,
+      3,
+      4,
+      5,
+      1
+    ],
+    "enabled" : true,
+    "end" : 81000,
+    "id" : "gap-78900",
+    "kind" : "free",
+    "name" : "自由时间",
+    "start" : 78900
+  },
+  {
+    "days" : [
+      1,
+      3,
+      4,
+      2,
+      5
+    ],
+    "enabled" : true,
+    "end" : 81060,
+    "id" : "school-2230",
+    "kind" : "rest",
+    "name" : "熄灯",
+    "start" : 81000
+  },
+  {
+    "days" : [
+      4,
+      1,
+      5,
+      2,
+      3
+    ],
+    "enabled" : true,
+    "end" : 86400,
+    "id" : "gap-81060",
+    "kind" : "free",
+    "name" : "自由时间",
+    "start" : 81060
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "school-600",
+    "name": "起床",
+    "start": 21600,
+    "end": 21660,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-650",
+    "name": "早自习",
+    "start": 24600,
+    "end": 25800,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-710",
+    "name": "早读",
+    "start": 25800,
+    "end": 28200,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-800",
+    "name": "第一节课",
+    "start": 28800,
+    "end": 31500,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-855",
+    "name": "第二节课",
+    "start": 32100,
+    "end": 34800,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-940",
+    "name": "跑操",
+    "start": 34800,
+    "end": 36300,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1010",
+    "name": "第三节课",
+    "start": 36600,
+    "end": 39300,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1105",
+    "name": "第四节课",
+    "start": 39900,
+    "end": 42600,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1150",
+    "name": "午饭",
+    "start": 42600,
+    "end": 44700,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1230",
+    "name": "午休",
+    "start": 45000,
+    "end": 48600,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1350",
+    "name": "第五节课",
+    "start": 49800,
+    "end": 52500,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1445",
+    "name": "第六节课",
+    "start": 53100,
+    "end": 55800,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1540",
+    "name": "第七节课",
+    "start": 56400,
+    "end": 59100,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1625",
+    "name": "大课间",
+    "start": 59100,
+    "end": 60600,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1655",
+    "name": "第八节课",
+    "start": 60900,
+    "end": 63600,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1740",
+    "name": "晚饭",
+    "start": 63600,
+    "end": 65400,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1810",
+    "name": "班会",
+    "start": 65400,
+    "end": 66000,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1820",
+    "name": "新闻",
+    "start": 66000,
+    "end": 67200,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-1840",
+    "name": "晚自习一",
+    "start": 67200,
+    "end": 71100,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-2000",
+    "name": "晚自习二",
+    "start": 72000,
+    "end": 75000,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-2100",
+    "name": "晚自习三",
+    "start": 75600,
+    "end": 78900,
+    "kind": "study",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  },
+  {
+    "id": "school-2230",
+    "name": "熄灯",
+    "start": 81000,
+    "end": 81060,
+    "kind": "rest",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true
+  }
+]
