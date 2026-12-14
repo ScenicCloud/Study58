@@ -88,7 +88,7 @@ partial class MainWindow
             System.Windows.Automation.AutomationProperties.SetName(b, Pages[i]); b.Background = i == page ? soft : Brushes.Transparent; b.Foreground = i == page ? blue : ink; b.FontWeight = i == page ? FontWeights.Bold : FontWeights.Normal;
             side.Children.Add(b);
         }
-        updates.Add(() => { headerDay.Text = DateTime.Now.ToString("M 月 d 日  dddd", System.Globalization.CultureInfo.GetCultureInfo("zh-CN")); status.Foreground = clock.TrackingPaused ? Brushes.DarkOrange : green; status.Text = clock.Away || clock.Intercepting ? "●  计时已暂停" : clock.Released ? "●  临时放行中" : "●  监督运行中"; });
+        updates.Add(() => { headerDay.Text = DateTime.Now.ToString("M 月 d 日  dddd", System.Globalization.CultureInfo.GetCultureInfo("zh-CN")); status.Foreground = clock.TrackingPaused ? Brushes.DarkOrange : green; status.Text = clock.Away || clock.Intercepting ? "●  计时已暂停" : clock.Released ? "●  临时放行中" : clock.AwaitingSeat ? "●  待签到" : "●  监督运行中"; });
         switch (page) { case 0: Home(); break; case 1: RoomView(); break; case 2: Schedule(); break; case 3: Apps(); break; case 4: Report(); break; case 5: Settings(); break; }
     }
     void Add(UIElement el) => body.Children.Add(el);
@@ -134,6 +134,44 @@ partial class MainWindow
     string NextText() => clock.Next is { } next ? "接下来   " + Clock.HM(next.Start) + "   " + next.Name : "今日课程已结束";
     string Remaining() => clock.Current.Name == "自由时间" ? Clock.HM(clock.Sec) : Clock.Timer(clock.Left);
     Border Stat(string title, Func<string> value) => Box(Stack(Txt(title, 13, false, muted), Live(value, 19, blue, true)), 12);
+    int? SeatNumber()
+    {
+        var snapshot = room?.Current;
+        return snapshot?.Members.FirstOrDefault(person => person.Id == snapshot.Me)?.Seat;
+    }
+    void TakeSeat(string session)
+    {
+        // Refresh the clock before accepting a click at the lesson boundary.
+        clock.Tick(DateTimeOffset.Now, suspensions.Count > 0);
+        if (!clock.CheckIn(session, SeatNumber())) { Tick(); return; }
+        Save(); Render(); Tick();
+    }
+    void AttendanceCard()
+    {
+        if (!clock.ScheduledClass) return;
+        string session = clock.Session;
+        var accent = clock.AwaitingSeat ? blue : green;
+        var badge = new Border
+        {
+            Background = paper,
+            CornerRadius = new(20),
+            Width = 40,
+            Height = 40,
+            Margin = new(3, 0, 10, 0),
+            Child = IconText(clock.AwaitingSeat ? "\uE823" : "\uE73E", accent, 19),
+            HorizontalAlignment = HorizontalAlignment.Left
+        };
+        badge.Child.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+        string label = (SeatNumber() is int n ? $"{n} 号座 · " : "") + clock.Current.Name;
+        var copy = Stack(Txt(label, 15, true),
+            Live(() => clock.Arrival is { } item ? item.Time + " · " + item.Status :
+                clock.Overdue ? "已迟到，下课前未签到将记为旷课。" : "签到剩余 " + Clock.Timer(clock.Deadline - clock.Sec), 13, accent, false));
+        var container = new DockPanel();
+        container.Children.Add(badge);
+        UIElement action = clock.AwaitingSeat ? Btn("签到落座", () => TakeSeat(session), true) : Txt("✓  已落座", 14, true, green);
+        container.Children.Add(Pair(copy, action));
+        Add(Box(container, 11, clock.AwaitingSeat ? soft : light));
+    }
     void Home()
     {
         var actions = Row();
@@ -155,6 +193,7 @@ partial class MainWindow
         current.TextWrapping = TextWrapping.NoWrap; current.TextTrimming = TextTrimming.CharacterEllipsis; current.MaxWidth = 223; current.ToolTip = clock.Current.Name;
         var title = Row(Teacher(true), current);
         Add(Hero(Stack(title, Live(Remaining, 54, Brushes.White, true), bar, Live(NextText, 14, Brushes.White), actions), clock.Current.Focus, 250));
+        AttendanceCard();
         if (room?.Current?.Id != null) Add(Box(Pair(Live(() => RoomSummary(), 14, green, true), Btn("进入自习室", () => Open(1))), 8));
         if (s.Pending.Count > 0)
         {
@@ -208,15 +247,21 @@ partial class MainWindow
         var w = mini = Dialog(Title, 348, 460); w.WindowStyle = WindowStyle.None; w.ShowInTaskbar = false; w.Topmost = true; w.SizeToContent = SizeToContent.Height;
         var t = Txt("", 16, true); var count = Txt("", 38, true, blue); var info = Txt(""); var online = Txt("", 13, false, green);
         var bar = new ProgressBar { Maximum = 1, Height = 5, Foreground = blue, Margin = new(4) };
+        string shownSession = clock.Session;
+        var checkIn = Btn("签到落座", () => TakeSeat(shownSession), true);
         var start = Btn("", Manual, true); var pass = Btn("", () => { if (clock.Released) EndPass(); else PickPass(); });
         miniTick = () =>
         {
             t.Text = clock.Current.Name; count.Text = Remaining(); info.Text = NextText() + "\n今日 " + Clock.Duration(clock.Today.Seconds) + "　分心 " + clock.Today.Attempts.Values.Sum() + " 次\n" + (s.Task?.Title ?? "");
             bar.Value = 1 - clock.Left / (double)(clock.Current.End - clock.Current.Start);
+            shownSession = clock.Session;
+            checkIn.Visibility = clock.ScheduledClass ? Visibility.Visible : Visibility.Collapsed;
+            checkIn.Content = clock.Arrival is { } item ? "✓  已落座  " + item.Time : "签到落座";
+            checkIn.IsEnabled = clock.AwaitingSeat && !clock.Away;
             online.Text = RoomSummary(); start.Content = s.Manual >= 0 ? "结束自习" : "开始自习"; start.IsEnabled = s.Manual >= 0 || clock.CanStart;
             pass.Content = clock.Released ? "结束放行" : "临时放行"; pass.IsEnabled = clock.Current.Focus && s.Blocked.Count > 0;
         };
-        miniTick(); w.Content = Box(Stack(Teacher(), t, count, bar, info, online, Row(start, pass), Row(Btn("主页", () => Open(0)), Btn("自习室", () => Open(1)), Btn("课表", () => Open(2)), Btn("退出", Quit))));
+        miniTick(); w.Content = Box(Stack(Teacher(), t, count, bar, checkIn, info, online, Row(start, pass), Row(Btn("主页", () => Open(0)), Btn("自习室", () => Open(1)), Btn("课表", () => Open(2)), Btn("退出", Quit))));
         w.WindowStartupLocation = WindowStartupLocation.Manual;
         w.Closed += (_, _) => { mini = null; miniTick = null; };
         w.Loaded += (_, _) =>

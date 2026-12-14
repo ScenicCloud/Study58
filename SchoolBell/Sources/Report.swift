@@ -25,6 +25,22 @@ struct ReportView: View {
                     value: record.planned == 0 ? "—" : "\(record.percent)%", color: .purple)
                 Stat(icon: "checkmark.circle.fill", title: "完整上课", value: "\(record.completed) 节", color: .orange)
             }.card()
+            if let entries = record.attendance, !entries.isEmpty {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("课堂签到  ·  \(entries.count) 节", systemImage: "checkmark.seal.fill")
+                        .font(.headline).foregroundStyle(Color.leaf)
+                    ForEach(entries.values.sorted { $0.scheduled < $1.scheduled }) { item in
+                        HStack {
+                            Text(clockText(item.scheduled)).foregroundStyle(.secondary).monospacedDigit()
+                            Text(item.title).lineLimit(1)
+                            Spacer()
+                            if let seat = item.seat { Text("\(seat) 号座").foregroundStyle(.secondary) }
+                            Text(item.time + "  " + item.status).monospacedDigit()
+                                .foregroundStyle(item.arrival == nil ? Color.red : item.onTime ? Color.leaf : .orange)
+                        }
+                    }
+                }.card()
+            }
             HStack(alignment: .top, spacing: 16) {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("近七天专注时长").font(.headline)

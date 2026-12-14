@@ -17,8 +17,16 @@ public record Slot
     [JsonIgnore] public int Priority => Kind == "leave" ? 4 : Id.StartsWith("cal-") ? 3 : Kind == "course" ? 2 : 1;
     [JsonIgnore] public string Range => $"{Clock.HM(Start)} – {Clock.HM(End)}";
 }
+public record Attendance(string Session, string Title, int Scheduled, int End, int? Arrival, int? Seat)
+{
+    public static int Deadline(int start, int end) => start + Math.Min(300, Math.Max(1, (end - start) / 2));
+    [JsonIgnore] public bool OnTime => Arrival < Deadline(Scheduled, End);
+    [JsonIgnore] public string Status => Arrival == null ? "旷课" : OnTime ? "准时" : "迟到";
+    [JsonIgnore] public string Time => Arrival is int sec ? $"{Clock.HM(sec)}:{sec % 60:00}" : "";
+}
 public class Stats
 {
+    public Dictionary<string, Attendance> Attendance { get; set; } = new();
     public Dictionary<string, int> Spent { get; set; } = new();
     public Dictionary<string, int> Plan { get; set; } = new();
     public Dictionary<string, int> Attempts { get; set; } = new();
@@ -60,6 +68,7 @@ public class State
     public List<Assignment> Pending { get; set; } = [];
     public string ManualDay { get; set; } = "";
     public int Manual { get; set; } = -1;
+    public Attendance? PendingAttendance { get; set; }
     public Permit? Pass { get; set; }
     public bool Paused { get; set; }
     public bool PendingHide { get; set; }
@@ -113,6 +122,32 @@ public class Clock(State data)
     public int Left => Current.End - Sec;
     public string Session => $"{Day}/{Current.Id}/{Current.Start}";
     public bool Intercepting { get; set; }
+    public bool ScheduledClass => Current.Kind is "study" or "course";
+    public Attendance? Arrival => Today.Attendance.GetValueOrDefault(Session);
+    public bool AwaitingSeat => ScheduledClass && Arrival == null;
+    public int Deadline => Attendance.Deadline(Current.Start, Current.End);
+    public bool Overdue => AwaitingSeat && Sec >= Deadline;
+    void UpdateAttendance()
+    {
+        // Do not charge an absence for cancelled lessons or a day before first launch.
+        if (data.PendingAttendance is { } pending && (pending.Session != Session || !ScheduledClass))
+        {
+            string key = pending.Session[..10];
+            if ((string.CompareOrdinal(key, Day) < 0 || key == Day && Sec >= pending.End)
+                && data.History.TryGetValue(key, out var record))
+                record.Attendance.TryAdd(pending.Session, pending);
+            data.PendingAttendance = null;
+        }
+        if (AwaitingSeat && (data.PendingAttendance?.Session != Session ||
+            data.PendingAttendance.End != Current.End || data.PendingAttendance.Title != Current.Name))
+            data.PendingAttendance = new(Session, Current.Name, Current.Start, Current.End, null, null);
+    }
+    public bool CheckIn(string expected, int? seat = null)
+    {
+        if (Away || Session != expected || !AwaitingSeat) return false;
+        data.PendingAttendance = null;
+        return Today.Attendance.TryAdd(Session, new Attendance(Session, Current.Name, Current.Start, Current.End, Sec, seat));
+    }
     public bool TrackingPaused => Away || Released || Intercepting;
     public bool Away { get; private set; }
     public bool Released => data.Pass != null && data.Pass.Session == Session && data.Pass.End > Now.ToUnixTimeSeconds();
@@ -135,7 +170,9 @@ public class Clock(State data)
     public void Tick(DateTimeOffset now, bool away = false, bool reload = false)
     {
         var diff = now.ToUnixTimeSeconds() - Now.ToUnixTimeSeconds();
-        if (!Away && !Intercepting && Current.Focus && diff > 0 && diff <= 4)
+        int previousLeft = Left;
+        bool continuous = !Away && !Intercepting && diff > 0 && diff <= 4;
+        if (continuous && Current.Focus)
         {
             int skipped = Released ? (int)Math.Min(diff, data.Pass!.End - Now.ToUnixTimeSeconds()) : 0;
             int increment = (int)Math.Min(Left, diff) - skipped;
@@ -159,6 +196,9 @@ public class Clock(State data)
             bool study = Sec < t + 1500;
             Current = new Slot { Kind = study ? "tomato" : "pause", Id = "manual-" + t, Start = study ? t : t + 1500, End = study ? t + 1500 : t + 1800, Name = study ? Teacher : "课间休息" };
         }
+        if (continuous && diff > previousLeft && Current.Focus && Sec > Current.Start)
+            Today.Spent[Current.Id] = Today.Spent.GetValueOrDefault(Current.Id) + (int)Math.Min(diff - previousLeft, Sec - Current.Start);
+        UpdateAttendance();
         if (!Released) data.Pass = null;
         if (data.Task is { } task)
         {
@@ -175,7 +215,7 @@ public class Clock(State data)
     }
     public object Beat()
     {
-        bool away = TrackingPaused;
+        bool away = TrackingPaused || AwaitingSeat;
         return new
         {
             status = away ? "away" : Current.Focus ? "studying" : "resting",

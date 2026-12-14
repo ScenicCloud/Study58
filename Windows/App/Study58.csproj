@@ -3,7 +3,7 @@
   <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
   <EnableWindowsTargeting>true</EnableWindowsTargeting><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
   <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained><Nullable>enable</Nullable>
-  <ApplicationIcon>../Data/Study58.ico</ApplicationIcon><Version>2.4.0</Version><Product>58做题家</Product>
+  <ApplicationIcon>../Data/Study58.ico</ApplicationIcon><Version>2.5.0</Version><Product>58做题家</Product>
   <AssemblyTitle>58做题家</AssemblyTitle><PublishTrimmed>false</PublishTrimmed><DebugType>none</DebugType>
  </PropertyGroup>
  <ItemGroup>

@@ -24,7 +24,7 @@ struct RoomPresence: Encodable, Equatable {
     let endsAt: String?
 
     @MainActor init(_ model: ClockModel) {
-        let away = model.trackingPaused
+        let away = model.trackingPaused || model.awaitingSeat
         let kind = model.current.kind
         status = away ? "away" : model.focus ? "studying" : "resting"
         localDate = model.day

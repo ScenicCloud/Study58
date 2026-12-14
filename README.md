@@ -2,43 +2,59 @@
 
 按青岛五十八中的作息安排自习。课表决定何时专注、何时休息，大学课程优先。也可以约同学加入同一间线上自习室，在 Mac 和 Windows 上互相查看学习状态。
 
-## 下载 2.4.0
+## 下载 2.5.0
 
-**Windows 11 x64 · [下载安装程序（推荐）](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Setup.exe)**
+**Windows 11 x64 · [下载安装程序（推荐）](https://github.com/ScenicCloud/Study58/releases/download/v2.5.0/Study58-2.5.0-Windows-x64-Setup.exe)**
 
-运行 `Study58-2.4.0-Windows-x64-Setup.exe`，按向导完成安装。安装包已包含 .NET 运行库。
+运行 `Study58-2.5.0-Windows-x64-Setup.exe`，按向导完成安装。安装包已包含 .NET 运行库。
 
-**macOS 14 及以上 · [下载 Apple Silicon 版](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-macOS-arm64.zip)**
+**macOS 14 及以上 · [下载 Apple Silicon 版](https://github.com/ScenicCloud/Study58/releases/download/v2.5.0/Study58-2.5.0-macOS-arm64.zip)**
 
 解压后将「58做题家」拖入「应用程序」文件夹。
 
 <details>
 <summary>Windows 免安装版（ZIP）</summary>
 
-[下载 Portable.zip](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/Study58-2.4.0-Windows-x64-Portable.zip)。完整解压后运行 `Study58/Study58.exe`。
+[下载 Portable.zip](https://github.com/ScenicCloud/Study58/releases/download/v2.5.0/Study58-2.5.0-Windows-x64-Portable.zip)。完整解压后运行 `Study58/Study58.exe`。
 
 </details>
 
 <details>
 <summary>Windows SmartScreen 提示与文件校验（图示）</summary>
 
-Windows 安装包尚未签名。若出现「Windows 已保护你的电脑」，选择「更多信息」可查看文件名和发行者。
+下图以 v2.4.0 为例。Windows 安装包尚未签名。若出现「Windows 已保护你的电脑」，选择「更多信息」可查看文件名和发行者。
 
 | SmartScreen 提示 | 应用与发行者信息 |
 | --- | --- |
 | ![更多信息](https://raw.githubusercontent.com/ScenicCloud/Study58/main/docs/smartscreen-more.png) | ![应用名称和发行者](https://raw.githubusercontent.com/ScenicCloud/Study58/main/docs/smartscreen-details.png) |
 
-请确认安装包来自[项目发布页](https://github.com/ScenicCloud/Study58/releases/tag/v2.4.0)，并将以下 PowerShell 命令的输出与 [SHA256SUMS.txt](https://github.com/ScenicCloud/Study58/releases/download/v2.4.0/SHA256SUMS.txt) 中对应的校验值比对。
+请确认安装包来自[项目发布页](https://github.com/ScenicCloud/Study58/releases/tag/v2.5.0)，并将以下 PowerShell 命令的输出与 [SHA256SUMS.txt](https://github.com/ScenicCloud/Study58/releases/download/v2.5.0/SHA256SUMS.txt) 中对应的校验值比对。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath ".\Study58-2.4.0-Windows-x64-Setup.exe" | Select-Object -ExpandProperty Hash
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\Study58-2.5.0-Windows-x64-Setup.exe" | Select-Object -ExpandProperty Hash
 ```
 
 确认来源可信且校验一致后，可选择「仍要运行」继续安装。来源不明或校验不符时请选择「不运行」。
 
 </details>
 
-升级前请从菜单栏或系统托盘退出旧版。Mac 版采用临时签名，未经 Apple 公证。Windows v2.3.0 已由项目维护者在真机上实测。
+手动升级前请从菜单栏或系统托盘退出旧版。Mac 版采用临时签名，未经 Apple 公证。Windows v2.3.0 已由项目维护者在真机上实测。
+
+## 上课签到
+
+课表自习和大学课程开始后，在「今日专注」点击「签到落座」。也可通过线上自习室、Mac 菜单栏或 Windows 托盘面板签到。专注计时和应用限制按原课表执行，不受签到影响。
+
+| 签到时间 | 考勤结果 |
+| --- | --- |
+| 上课未满 5 分钟 | 准时 |
+| 上课满 5 分钟至下课前 | 迟到，未签到时弹出老师监督面板，可直接签到 |
+| 下课仍未签到 | 旷课 |
+
+不足 10 分钟的课段以中点为迟到线。请假、跳过的课段和手动开启的自习不计考勤。仅记录应用运行时进入过的课段，重启后保留本节签到状态。
+
+「学习报告」按日期列出考勤结果、签到时间及签到时可用的座位号。离线也可签到。开启联机共享后，签到前显示「暂离」，落座后正常显示学习状态。考勤明细仅保存在本机。
+
+<img src="docs/attendance.png" width="492" alt="迟到提醒，可选择签到落座或稍后签到">
 
 ## 软件更新
 

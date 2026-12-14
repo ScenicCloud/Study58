@@ -182,7 +182,27 @@ struct Pomodoro: Codable {
     }
 }
 
+struct Attendance: Codable, Identifiable {
+    let id: String
+    let title: String
+    let scheduled: Int
+    let end: Int
+    let arrival: Int?
+    let seat: Int?
+    static func deadline(_ start: Int, _ end: Int) -> Int {
+        start + min(300, max(1, (end - start) / 2))
+    }
+    var onTime: Bool { arrival.map { $0 < Self.deadline(scheduled, end) } ?? false }
+    var status: String { arrival == nil ? "旷课" : onTime ? "准时" : "迟到" }
+    var time: String {
+        guard let arrival else { return "" }
+        return clockText(arrival) + String(format: ":%02d", arrival % 60)
+    }
+}
+
 struct DayRecord: Codable {
+    // Absent from databases created before 2.5.
+    var attendance: [String: Attendance]?
     var planned = 0
     var lengths: [String: Int] = [:]
     var tracked: [String: Int] = [:]
@@ -224,6 +244,7 @@ struct Assignment: Codable, Identifiable {
 }
 
 struct BellData: Codable {
+    var pendingAttendance: Attendance?
     var teacher: StudyTeacher?
     var calendarEnabled: Bool?
     var courseCalendarID: String?

@@ -113,6 +113,17 @@ partial class MainWindow
         var attempts = Stack(Txt("分心排行", 16, true), Txt($"尝试 {rec.Attempts.Values.Sum()} 次   ·   临时放行 {rec.Passes} 次", 14, false, muted));
         foreach (var a in rec.Attempts.OrderByDescending(x => x.Value)) attempts.Children.Add(Pair(Txt(a.Key), Txt(a.Value + " 次", 14, true, Brushes.DarkOrange)));
         Add(Columns(2, Box(month), Box(attempts)));
+        if (rec.Attendance.Count > 0)
+        {
+            var arrivals = Stack(Txt($"课堂签到  ·  {rec.Attendance.Count} 节", 16, true, green));
+            foreach (var item in rec.Attendance.Values.OrderBy(x => x.Scheduled))
+            {
+                string seat = item.Seat is int n ? $"{n} 号座    " : "";
+                arrivals.Children.Add(Pair(Txt(Clock.HM(item.Scheduled) + "    " + item.Title),
+                    Txt(seat + item.Time + "  " + item.Status, 14, true, item.Arrival == null ? Brushes.IndianRed : item.OnTime ? green : Brushes.DarkOrange)));
+            }
+            Add(Box(arrivals));
+        }
         if (rec.Tasks.Count > 0)
         {
             var log = Stack(Txt("学习任务", 16, true));

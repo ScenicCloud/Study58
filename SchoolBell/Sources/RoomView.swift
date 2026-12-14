@@ -129,6 +129,7 @@ struct RoomView: View {
             }
             if let room = link.room {
                 toolbar(room)
+                AttendanceView(model: model, room: link)
                 board
                 seats
             } else {

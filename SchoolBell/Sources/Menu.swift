@@ -28,6 +28,7 @@ struct MenuPanel: View {
                 )
                 .tint(model.focus ? Color.ink : Color.leaf)
             }
+            AttendanceView(model: model, room: model.classroom, compact: true)
             UpdateBadge(updates: model.updates) { model.showMain(.settings) }
             RoomSummary(model:model, link:model.classroom, compact:true)
             if let task = model.data.task { Text(task.task.title).lineLimit(2) }
@@ -138,6 +139,20 @@ struct WarningPanel: View {
                         }
                     }.padding(.top, 12)
                 }.padding(.horizontal, 24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            } else if model.showAttendanceWarning {
+                let expected = model.session
+                VStack(alignment: .leading, spacing: 7) {
+                    Label("已迟到 · 尚未签到", systemImage: "clock.badge.exclamationmark")
+                        .font(.system(size: 17, weight: .semibold)).foregroundStyle(.orange)
+                    Text("现在签到记为迟到，下课仍未签到记为旷课。")
+                        .foregroundStyle(.secondary).font(.system(size: 14))
+                    HStack(spacing: 12) {
+                        Button("签到落座") { model.checkIn(expected) }
+                            .buttonStyle(SupervisionButton(primary: true))
+                        Button("稍后签到") { model.dismissAttendance(expected) }
+                            .buttonStyle(SupervisionButton(primary: false)).keyboardShortcut(.cancelAction)
+                    }.padding(.top, 12)
+                }.padding(.horizontal, 24).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
         .frame(width: 492, height: 360)

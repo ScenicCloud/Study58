@@ -14,17 +14,17 @@ partial class MainWindow
     }
 
     // The backdrop is exported by the Mac client. All text and buttons stay live.
-    void Warn(string path, IntPtr handle, bool preview = false)
+    void Warn(string path, IntPtr handle, bool preview = false, bool attendance = false)
     {
-        if (!preview && (clock.Away || !clock.Current.Focus || !s.Blocked.Contains(path, StringComparer.OrdinalIgnoreCase))) return;
+        if (!preview && !attendance && (clock.Away || !clock.Current.Focus || !s.Blocked.Contains(path, StringComparer.OrdinalIgnoreCase))) return;
         mini?.Close();
         Dismiss();
         var session = clock.Session;
         string name = Path.GetFileNameWithoutExtension(path);
         if (name.Equals("Douyin", StringComparison.OrdinalIgnoreCase)) name = "抖音";
         if (!preview && handle != IntPtr.Zero) Open(0);
-        var w = warning = Dialog(preview ? "监督面板预览" : "返回学习", 532, 400);
-        warningPath = preview ? null : path;
+        var w = warning = Dialog(preview ? "监督面板预览" : attendance ? "签到落座" : "返回学习", 532, 400);
+        warningPath = preview || attendance ? null : path;
         warningHandle = handle;
         w.WindowStyle = WindowStyle.None;
         w.AllowsTransparency = true;
@@ -103,10 +103,19 @@ partial class MainWindow
             if (warningHandle == IntPtr.Zero || GetForegroundWindow() != warningHandle) w.Close();
             else w.Activate();
         }
-        var back = Btn("↶  返回学习", Return, true);
-        back.IsDefault = true; back.Background = Paint("#D14D0E");
-        var allow = Btn("临时放行 · 等待 30 秒", () =>
+        void DeferAttendance()
         {
+            dismissedAttendance = session;
+            w.Close();
+        }
+        var back = Btn(attendance ? "签到落座" : "↶  返回学习", () =>
+        {
+            if (attendance) TakeSeat(session); else Return();
+        }, true);
+        back.IsDefault = !attendance; back.Background = Paint("#D14D0E");
+        var allow = Btn(attendance ? "稍后签到" : "临时放行 · 等待 30 秒", () =>
+        {
+            if (attendance) { DeferAttendance(); return; }
             if (requested == null) { requested = started.Elapsed; warnTick?.Invoke(); return; }
             if ((started.Elapsed - requested.Value).TotalSeconds < 30) return;
             if (preview) { w.Close(); return; }
@@ -124,7 +133,7 @@ partial class MainWindow
         });
         foreach (var b in new[] { back, allow }) { b.Margin = new(0); b.Height = 42; b.Width = 216; b.FontWeight = FontWeights.SemiBold; }
         Put(back, 24, 290); Put(allow, 252, 290);
-        w.PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { e.Handled = true; Return(); } };
+        w.PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { e.Handled = true; if (attendance) DeferAttendance(); else Return(); } };
         w.Closed += (_, _) =>
         {
             if (warning != w) return;
@@ -135,6 +144,7 @@ partial class MainWindow
         warnTick = () =>
         {
             if (warning != w) return;
+            if (attendance && !clock.Overdue) { w.Close(); return; }
             if (!preview && (!clock.Current.Focus || clock.Away || session != clock.Session)) { w.Close(); return; }
             if (lastTeacher != s.Teacher)
             {
@@ -150,6 +160,12 @@ partial class MainWindow
             var left = preview ? Math.Max(0, 1938 - (int)started.Elapsed.TotalSeconds) : clock.Left;
             timerText.Text = Clock.Timer(left);
             caption.Text = preview ? "第一节课 · 距下课" : clock.Current.Kind == "tomato" ? "本次自习剩余时间" : clock.Current.Name + " · 距下课";
+            if (attendance)
+            {
+                title.Text = "已迟到 · 尚未签到";
+                message.Text = "现在签到记为迟到，下课仍未签到记为旷课。";
+                return;
+            }
             bool manual = warningHandle == IntPtr.Zero;
             clock.Intercepting = !preview && !manual && IsWindowVisible(warningHandle) && !IsIconic(warningHandle) && SameWindow();
             if (clock.Intercepting) ShowWindowAsync(warningHandle, 6);

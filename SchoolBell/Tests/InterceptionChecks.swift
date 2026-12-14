@@ -6,6 +6,7 @@ import SwiftUI
     app.setActivationPolicy(.regular)
     let base = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 8))!
     let clock = try ClockModel(store: Store(path: ":memory:"), date: base)
+    precondition(clock.checkIn(clock.session, at: base))
     let id = "com.bytedance.douyin.desktop"
     let service = Interception(clock)
     var closed = 0

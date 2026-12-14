@@ -75,6 +75,7 @@ partial class MainWindow : Window
     readonly HashSet<string> suspensions = [];
     DateTime lastSave;
     bool closing;
+    string? dismissedAttendance;
     Window? warning, mini;
     string? warningPath;
     IntPtr warningHandle;
@@ -138,12 +139,14 @@ partial class MainWindow : Window
                 if (oldDay != clock.Day) { reportDate = DateTime.Today; lastCalendar = DateTime.MinValue; }
                 if (!clock.Away && lastSession != "" && clock.Sec - clock.Current.Start < 5)
                 {
-                    if (clock.Current.Focus) Notify(clock.Current.Name, clock.Current.Name == "早读" ? "早读时间，记得背单词" : "开始专注 · " + clock.Current.Range);
+                    if (clock.Current.Focus) Notify(clock.Current.Name, clock.AwaitingSeat
+                        ? clock.Current.Range + "  ·  请签到落座" + (clock.Current.Name == "早读" ? "，记得背单词" : "")
+                        : "开始专注 · " + clock.Current.Range);
                     else if (previous.Focus) Notify("下课了", clock.Current.Name);
                     else if (clock.Current.Kind != "free") Notify(clock.Current.Name, clock.Current.Name == "跑操" ? "离开屏幕，起来活动一下" : clock.Current.Name == "熄灯" ? "今日专注 " + Clock.Duration(clock.Today.Seconds) : clock.Current.Range);
                 }
                 lastSession = clock.Session; Save();
-                if (page is 0 or 4) Render();
+                if (page is 0 or 1 or 4) Render();
             }
         }
         if (!clock.Away)
@@ -153,10 +156,12 @@ partial class MainWindow : Window
             var final = clock.Line.LastOrDefault(x => x.Focus);
             if (final != null && clock.Sec >= final.End && clock.Sec - final.End < 60 && clock.Today.Notices.Add("report")) Notify("今日学习报告", "专注 " + Clock.Duration(clock.Today.Seconds) + " · 完成 " + clock.Today.Percent + "%", true);
             CheckFront();
+            if (warning == null && clock.Overdue && dismissedAttendance != clock.Session)
+                Warn("", IntPtr.Zero, attendance: true);
             if (s.AutomaticUpdates && DateTime.UtcNow >= nextCheck) _ = CheckRelease();
             if ((DateTime.UtcNow - lastCalendar).TotalMinutes >= 5) _ = SyncCalendar();
         }
-        string label = (clock.Away || clock.Intercepting ? "已暂停" : clock.Current.Name) + "  " + Clock.Timer(clock.Left);
+        string label = (clock.Away || clock.Intercepting ? "已暂停" : clock.AwaitingSeat ? (clock.Overdue ? "迟到 · " : "待签到 · ") + clock.Current.Name : clock.Current.Name) + "  " + Clock.Timer(clock.Left);
         tray.Text = label.Length > 60 ? label[..60] : label;
         foreach (var fn in updates.ToArray()) fn();
         miniTick?.Invoke(); warnTick?.Invoke();

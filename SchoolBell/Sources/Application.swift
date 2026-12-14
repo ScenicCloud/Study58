@@ -198,6 +198,16 @@ import UserNotifications
             model.calendarSync.check(model)
         }
         guardrail.check()
+        // A block always owns the panel while interception is active.
+        if model.showAttendanceWarning {
+            if !panel.isVisible {
+                popover.performClose(nil)
+                panel.center()
+                panel.orderFrontRegardless()
+            }
+        } else if model.warning == nil && panel.isVisible {
+            panel.orderOut(nil)
+        }
         if !model.suspended { model.updates.poll() }
         model.classroom.pulse(model, visible: model.page == .room && mainWindow.isVisible && !mainWindow.isMiniaturized && !NSApp.isHidden)
         let title = " " + model.statusTitle

@@ -152,7 +152,7 @@ struct RootView: View {
                 Spacer()
                 Divider()
                 UpdateBadge(updates: model.updates) { model.showMain(.settings) }
-                Label(model.trackingPaused ? "计时已暂停" : "监督运行中", systemImage: "circle.fill")
+                Label(model.trackingPaused ? "计时已暂停" : model.awaitingSeat ? "待签到" : "监督运行中", systemImage: "circle.fill")
                     .font(.callout).foregroundStyle(model.trackingPaused ? Color.orange : Color.leaf).padding(.top, 10)
                 Text("关闭窗口后驻留菜单栏").font(.caption).foregroundStyle(.secondary)
             }.padding(.horizontal, 17).padding(.vertical, 24).frame(width: 185)
@@ -261,6 +261,7 @@ struct TodayView: View {
             .foregroundStyle(.white).environment(\.colorScheme, .dark)
             .background(StudyBackdrop(teacher: model.teacher, focus: model.focus))
             .clipShape(RoundedRectangle(cornerRadius: 19))
+            AttendanceView(model: model, room: model.classroom)
             RoomSummary(model:model, link:model.classroom, compact:false)
             if let pending = model.data.pending.first, model.data.linked {
                 HStack {

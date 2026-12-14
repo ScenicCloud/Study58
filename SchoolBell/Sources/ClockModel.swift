@@ -90,10 +90,60 @@ struct EditRequest: Identifiable {
         !focus && data.pomodoro == nil && sec + 1800 <= 86400
             && !timeline.contains { $0.kind.focus && $0.start < sec + 1800 && $0.end > sec }
     }
+    var scheduledClass: Bool { current.kind == .study || current.kind == .course }
+    var arrival: Attendance? { record.attendance?[session] }
+    var awaitingSeat: Bool { scheduledClass && arrival == nil }
+
+    var deadline: Int { Attendance.deadline(current.start, current.end) }
+    var overdue: Bool { awaitingSeat && sec >= deadline }
+    @Published private var dismissedAttendance: String?
+    var showAttendanceWarning: Bool {
+        overdue && !suspended && warning == nil && dismissedAttendance != session
+    }
+    func dismissAttendance(_ expected: String) {
+        if expected == session { dismissedAttendance = session }
+    }
+
+    // Only sessions observed by this client count. Carry an open roll across restart.
+    private func updateAttendance() {
+        if let pending = data.pendingAttendance, pending.id != session || !scheduledClass {
+            let key = String(pending.id.prefix(10))
+            if key < day || (key == day && sec >= pending.end) {
+                var entries = data.history[key]?.attendance ?? [:]
+                if entries[pending.id] == nil { entries[pending.id] = pending }
+                data.history[key, default: DayRecord()].attendance = entries
+            }
+            data.pendingAttendance = nil
+            modified = true
+        }
+        if awaitingSeat && (data.pendingAttendance?.id != session || data.pendingAttendance?.end != current.end
+                            || data.pendingAttendance?.title != current.name) {
+            data.pendingAttendance = Attendance(id: session, title: current.name, scheduled: current.start,
+                                                end: current.end, arrival: nil, seat: nil)
+            modified = true
+        }
+    }
+
+    @discardableResult
+    func checkIn(_ expected: String, at date: Date = Date()) -> Bool {
+        guard !suspended else { return false }
+        tick(date)
+        guard expected == session, awaitingSeat else { return false }
+        let seat = classroom.members.first(where: { $0.id == classroom.myID })?.seat
+        var entries = record.attendance ?? [:]
+        entries[session] = Attendance(id: session, title: current.name, scheduled: current.start, end: current.end, arrival: sec, seat: seat)
+        data.pendingAttendance = nil
+        data.history[day, default: DayRecord()].attendance = entries
+        modified = true
+        save()
+        return true
+    }
+
     var trackingPaused: Bool { suspended || pass != nil || warning?.paused == true }
     var statusTitle: String {
         if warning?.paused == true { return "拦截中 · 暂停计时" }
         if suspended { return "已暂停" }
+        if awaitingSeat { return (overdue ? "迟到 · " : "待签到 · ") + current.name + " " + countdown(remaining) }
         if current.name == "自由时间" { return next.map { "\($0.name) \(clockText($0.start))" } ?? "自由时间" }
         return "\(current.name) \(countdown(remaining))"
     }
@@ -218,6 +268,7 @@ struct EditRequest: Identifiable {
             modified = true
         }
         current = data.pomodoro == nil ? regular : manual!
+        updateAttendance()
         let switched = session != oldKey
         if switched || warning.map({ !shouldBlock($0.bundle) }) == true { cancelWarning() }
         if switched {
@@ -231,6 +282,7 @@ struct EditRequest: Identifiable {
                     if current.name == "早读" { detail = "开始背单词 · " + detail }
                     if current.name == "跑操" { detail = "离开电脑，起来活动一下" }
                     if current.name == "熄灯" { detail = "今日专注 \(duration(record.total))，准备休息" }
+                    if awaitingSeat { detail += "  ·  请签到落座" }
                     signal(current.name, detail, true)
                 } else if previous.kind.focus || previous.kind == .pause {
                     signal(previous.kind == .pause ? "自习休息结束" : "下课了", current.name, true)

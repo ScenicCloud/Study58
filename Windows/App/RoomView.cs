@@ -37,7 +37,7 @@ partial class MainWindow
         if (!s.Joined || busyRoom || room == null || closing) return;
         var now = DateTime.UtcNow;
         if (now < retry) return;
-        string sig = clock.Session + "|" + clock.Current.Kind + "|" + clock.Current.End + "|" + clock.TrackingPaused;
+        string sig = clock.Session + "|" + clock.Current.Kind + "|" + clock.Current.End + "|" + (clock.TrackingPaused || clock.AwaitingSeat);
         bool send = !s.Paused && room.Current?.Id != null && (sig != signature || now >= nextBeat);
         double age = (now - readAt).TotalSeconds;
         if (!s.PendingHide && !send && age < (room.Live || page != 1 || !IsVisible ? 30 : 5) && (!room.Dirty || age < .8)) return;
@@ -135,6 +135,7 @@ partial class MainWindow
         Add(Pair(Txt(v.Name + "   " + v.Members.Length + " / 50", 18, true), tools));
         Add(Pair(Live(() => offline ? "连接中断，正在重试" : s.Paused ? "● 已暂停共享" : room.Live ? "● 实时连接 · 正在共享" : "● 定时同步 · 正在共享", 13, green),
           Btn(s.Paused ? "恢复共享" : "暂停共享", () => { s.Paused = !s.Paused; if (s.Paused) s.PendingHide = true; retry = DateTime.MinValue; signature = ""; Save(); Render(); _ = PulseRoom(); })));
+        AttendanceCard();
         int Count(string mode) => v.Members.Count(m => m.Mode(room.Now) == mode);
         Add(Hero(Stack(Teacher(true), Live(() => $"{v.Members.Length - Count("offline")} 人在线     {Count("studying")} 人学习     {Count("resting")} 人休息     {Count("away")} 人暂离", 16, Brushes.White, true)), false, 142));
         var seats = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3 };
